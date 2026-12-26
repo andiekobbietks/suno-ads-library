@@ -6,6 +6,25 @@
 
 A small library of Suno Meta video ads collected from public ad-library sources, with previews and the scripts used to build the collection.
 
+## Italiano
+
+Questa repository raccoglie annunci video Suno (Meta ads) trovati in librerie pubbliche di annunci, con anteprime e gli script Python usati per scaricarli e indicizzarli.
+
+**Contenuto:**
+- 26 video MP4 di annunci Suno
+- 26 anteprime JPG (una per video)
+- Indice metadati (`index.json`, `index.md`, `manifest.json`)
+- Script Python per estrarre ID, scaricare i video e generare l'indice (`scripts/`)
+
+**Come è stata creata la raccolta:**
+1. Estrazione degli ID annunci dalla galleria Sprites Suno (`https://www.sprites.ai/suno-ads`).
+2. Download del file MP4 diretto (`contentUrl`) quando disponibile.
+3. Generazione di una miniatura per ogni video con `ffmpeg`.
+4. Salvataggio dei metadati (titolo, descrizione, link) nell'indice.
+
+**Nota:** alcuni annunci sono varianti della stessa creatività (stesso video con ID annuncio diverso). I duplicati esatti per contenuto (SHA256) sono indicati nell'indice/manifest.
+
+
 > Note: This is a private reference archive. Suno name/logo are Suno property and used here only for identification.
 
 ## What's inside
