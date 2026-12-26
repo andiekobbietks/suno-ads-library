@@ -1,10 +1,44 @@
+<p align="center">
+  <img src="assets/suno-logo.svg" alt="Suno" width="180" />
+</p>
+
 # Suno Ads Library
 
-Private collection of Suno Meta ads (downloaded from public Sprites/Meta ad sources).
+A small library of Suno Meta video ads collected from public ad-library sources, with previews and the scripts used to build the collection.
 
-**Total:** 26 videos
+> Note: This is a private reference archive. Suno name/logo are Suno property and used here only for identification.
 
-## Preview
+## What's inside
+
+- **26 video ads** (MP4)
+- **26 thumbnail previews** (JPG, one per video)
+- **Metadata index** (`index.json`, `index.md`, `manifest.json`)
+- **Python scripts** used to discover/download/index the ads (`scripts/`)
+
+## How it was collected
+
+1. Scraped the Sprites Suno ads gallery (`https://www.sprites.ai/suno-ads`) to get ad page IDs.
+2. For each ad page, extracted the direct MP4 URL (`contentUrl`) when available and downloaded it.
+3. Generated one thumbnail frame per video with `ffmpeg`.
+4. Scraped ad-page metadata (title/description/status/links) into an index.
+
+Source libraries:
+- Sprites gallery: https://www.sprites.ai/suno-ads
+- Meta Ad Library (Suno page, active): https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&is_targeted_country=false&media_type=all&search_type=page&view_all_page_id=260207597182199
+- Meta Ad Library (Suno page, all): https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&is_targeted_country=false&media_type=all&search_type=page&view_all_page_id=260207597182199
+
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `scripts/extract_suno_ids.py` | Extracts unique Suno ad IDs from the saved Sprites page output. |
+| `scripts/dl_suno20.py` | Downloads the first 20 ad pages (test batch) and writes a manifest. |
+| `scripts/dl_suno_all.py` | Downloads all discovered ad pages, skips already-downloaded files, updates `manifest.json`. |
+| `scripts/suno_index.py` | Fetches per-ad metadata and builds `index.md` / `index.json`. |
+
+## Clips / previews
+
+Click a thumbnail to open the MP4 in the repo.
 
 | Preview | Ad | Size | Links |
 |---|---|---:|---|
@@ -37,6 +71,6 @@ Private collection of Suno Meta ads (downloaded from public Sprites/Meta ad sour
 
 ## Notes
 
-- Previews are thumbnail images; click a thumbnail to open/download the MP4 in this repo.
-- Metadata scraped from Sprites.ai ad pages (not transcribed from video).
-- Some ads are campaign variants with similar creatives.
+- Not all Sprites ad pages expose a direct downloadable MP4; this library contains the ones that did (26 out of 117 pages checked in this run).
+- Metadata is scraped from ad pages; it may be incomplete or generic for some items.
+- Some entries are campaign variants of the same creative.
