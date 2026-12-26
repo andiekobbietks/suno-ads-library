@@ -1,3 +1,6 @@
+# suno_index.py
+# EN: Fetch per-ad metadata from Sprites pages and build index.md / index.json.
+# IT: Recupera i metadati di ogni annuncio dalle pagine Sprites e genera index.md / index.json.
 import json, pathlib, re, urllib.request, time
 
 ROOT = pathlib.Path(r"C:\Users\Admin\Desktop\Suno-Ads")

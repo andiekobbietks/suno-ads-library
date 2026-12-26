@@ -2,64 +2,49 @@
   <img src="assets/suno-logo.svg" alt="Suno" width="180" />
 </p>
 
-# Suno Ads Library
+# Suno Ads Library / Libreria annunci Suno
 
 A small library of Suno Meta video ads collected from public ad-library sources, with previews and the scripts used to build the collection.
 
-## Italiano
-
-Questa repository raccoglie annunci video Suno (Meta ads) trovati in librerie pubbliche di annunci, con anteprime e gli script Python usati per scaricarli e indicizzarli.
-
-**Contenuto:**
-- 26 video MP4 di annunci Suno
-- 26 anteprime JPG (una per video)
-- Indice metadati (`index.json`, `index.md`, `manifest.json`)
-- Script Python per estrarre ID, scaricare i video e generare l'indice (`scripts/`)
-
-**Come è stata creata la raccolta:**
-1. Estrazione degli ID annunci dalla galleria Sprites Suno (`https://www.sprites.ai/suno-ads`).
-2. Download del file MP4 diretto (`contentUrl`) quando disponibile.
-3. Generazione di una miniatura per ogni video con `ffmpeg`.
-4. Salvataggio dei metadati (titolo, descrizione, link) nell'indice.
-
-**Nota:** alcuni annunci sono varianti della stessa creatività (stesso video con ID annuncio diverso). I duplicati esatti per contenuto (SHA256) sono indicati nell'indice/manifest.
-
+_Una piccola libreria di annunci video Suno (Meta ads) raccolti da fonti pubbliche di ad library, con anteprime e gli script usati per costruire la raccolta._
 
 > Note: This is a private reference archive. Suno name/logo are Suno property and used here only for identification.
+>
+> _Nota: questo è un archivio privato di riferimento. Nome/logo Suno sono proprietà di Suno e vengono usati solo per identificazione._
 
-## What's inside
+## What's inside / Contenuto
 
-- **26 video ads** (MP4)
-- **26 thumbnail previews** (JPG, one per video)
-- **Metadata index** (`index.json`, `index.md`, `manifest.json`)
-- **Python scripts** used to discover/download/index the ads (`scripts/`)
+- **26 video ads (MP4)** / **26 annunci video (MP4)**
+- **26 thumbnail previews (JPG, one per video)** / **26 anteprime JPG (una per video)**
+- **Metadata index** (`index.json`, `index.md`, `manifest.json`) / **Indice metadati** (`index.json`, `index.md`, `manifest.json`)
+- **Python scripts** used to discover/download/index the ads (`scripts/`) / **Script Python** usati per trovare/scaricare/indicizzare gli annunci (`scripts/`)
 
-## How it was collected
+## How it was collected / Come è stata raccolta
 
-1. Scraped the Sprites Suno ads gallery (`https://www.sprites.ai/suno-ads`) to get ad page IDs.
-2. For each ad page, extracted the direct MP4 URL (`contentUrl`) when available and downloaded it.
-3. Generated one thumbnail frame per video with `ffmpeg`.
-4. Scraped ad-page metadata (title/description/status/links) into an index.
+1. Scraped the Sprites Suno ads gallery (`https://www.sprites.ai/suno-ads`) to get ad page IDs. / _Estrazione degli ID dalla galleria Sprites Suno (`https://www.sprites.ai/suno-ads`)._
+2. For each ad page, extracted the direct MP4 URL (`contentUrl`) when available and downloaded it. / _Per ogni pagina annuncio, estrazione dell’URL MP4 diretto (`contentUrl`) quando disponibile e download._
+3. Generated one thumbnail frame per video with `ffmpeg`. / _Generazione di una miniatura per video con `ffmpeg`._
+4. Scraped ad-page metadata (title/description/status/links) into an index. / _Estrazione metadati (titolo/descrizione/stato/link) e salvataggio nell’indice._
 
-Source libraries:
+Source libraries / Librerie sorgente:
 - Sprites gallery: https://www.sprites.ai/suno-ads
-- Meta Ad Library (Suno page, active): https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&is_targeted_country=false&media_type=all&search_type=page&view_all_page_id=260207597182199
-- Meta Ad Library (Suno page, all): https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&is_targeted_country=false&media_type=all&search_type=page&view_all_page_id=260207597182199
+- Meta Ad Library (Suno page, active / attivi): https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&is_targeted_country=false&media_type=all&search_type=page&view_all_page_id=260207597182199
+- Meta Ad Library (Suno page, all / tutti): https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&is_targeted_country=false&media_type=all&search_type=page&view_all_page_id=260207597182199
 
-## Scripts
+## Scripts / Script
 
-| Script | Purpose |
-|---|---|
-| `scripts/extract_suno_ids.py` | Extracts unique Suno ad IDs from the saved Sprites page output. |
-| `scripts/dl_suno20.py` | Downloads the first 20 ad pages (test batch) and writes a manifest. |
-| `scripts/dl_suno_all.py` | Downloads all discovered ad pages, skips already-downloaded files, updates `manifest.json`. |
-| `scripts/suno_index.py` | Fetches per-ad metadata and builds `index.md` / `index.json`. |
+| Script | Purpose (EN) | Scopo (IT) |
+|---|---|---|
+| `scripts/extract_suno_ids.py` | Extracts unique Suno ad IDs from the saved Sprites page output. | Estrae gli ID univoci degli annunci Suno dal file salvato della pagina Sprites. |
+| `scripts/dl_suno20.py` | Downloads the first 20 ad pages (test batch) and writes a manifest. | Scarica le prime 20 pagine annuncio (batch di test) e scrive un manifest. |
+| `scripts/dl_suno_all.py` | Downloads all discovered ad pages, skips already-downloaded files, updates `manifest.json`. | Scarica tutte le pagine annuncio trovate, salta i file già scaricati, aggiorna `manifest.json`. |
+| `scripts/suno_index.py` | Fetches per-ad metadata and builds `index.md` / `index.json`. | Recupera i metadati di ogni annuncio e genera `index.md` / `index.json`. |
 
-## Clips / previews
+## Clips / previews / Clip / anteprime
 
-Click a thumbnail to open the MP4 in the repo.
+Click a thumbnail to open the MP4 in the repo. / _Clicca una miniatura per aprire il MP4 nella repo._
 
-| Preview | Ad | Size | Links |
+| Preview / Anteprima | Ad / Annuncio | Size / Dimensione | Links / Link |
 |---|---|---:|---|
 | [![Suno Video Ad: Made some heat🔥 Comment “Suno” and I’ll send ](thumbs/1024797096784467-Sprites.jpg)](1024797096784467-Sprites.mp4) | **Suno Video Ad: Made some heat🔥 Comment “Suno” and I’ll send you a link to the tool… (Dec 2026)**<br>`1024797096784467` | 5.9 MB | [Sprites](https://www.sprites.ai/suno-ads/ad/1024797096784467) · [Meta](https://www.facebook.com/ads/library/?id=1024797096784467) |
 | [![Suno Video Ad: French Montana Talks Suno (Dec 2026)](thumbs/1029752072829132-Sprites.jpg)](1029752072829132-Sprites.mp4) | **Suno Video Ad: French Montana Talks Suno (Dec 2026)**<br>`1029752072829132` | 2.77 MB | [Sprites](https://www.sprites.ai/suno-ads/ad/1029752072829132) · [Meta](https://www.facebook.com/ads/library/?id=1029752072829132) |
@@ -88,8 +73,8 @@ Click a thumbnail to open the MP4 in the repo.
 | [![Suno Video Ad: Made some heat🔥 Comment “Suno” and I’ll send ](thumbs/29500406336284183-Sprites.jpg)](29500406336284183-Sprites.mp4) | **Suno Video Ad: Made some heat🔥 Comment “Suno” and I’ll send you a link to the tool… (Dec 2026)**<br>`29500406336284183` | 5.9 MB | [Sprites](https://www.sprites.ai/suno-ads/ad/29500406336284183) · [Meta](https://www.facebook.com/ads/library/?id=29500406336284183) |
 | [![Suno Video Ad: Unlock your full creative potential with Suno](thumbs/934847982979404-Sprites.jpg)](934847982979404-Sprites.mp4) | **Suno Video Ad: Unlock your full creative potential with Suno Studio. (Dec 2026)**<br>`934847982979404` | 9.01 MB | [Sprites](https://www.sprites.ai/suno-ads/ad/934847982979404) · [Meta](https://www.facebook.com/ads/library/?id=934847982979404) |
 
-## Notes
+## Notes / Note
 
-- Not all Sprites ad pages expose a direct downloadable MP4; this library contains the ones that did (26 out of 117 pages checked in this run).
-- Metadata is scraped from ad pages; it may be incomplete or generic for some items.
-- Some entries are campaign variants of the same creative.
+- Not all Sprites ad pages expose a direct downloadable MP4; this library contains the ones that did (26 out of 117 pages checked in this run). / _Non tutte le pagine Sprites espongono un MP4 scaricabile direttamente; questa libreria contiene quelli disponibili (26 su 117 pagine controllate in questa esecuzione)._
+- Metadata is scraped from ad pages; it may be incomplete or generic for some items. / _I metadati sono estratti dalle pagine annuncio; possono essere incompleti o generici per alcuni elementi._
+- Some entries are campaign variants of the same creative. Exact content duplicates (SHA256) exist. / _Alcune voci sono varianti della stessa creatività. Esistono duplicati esatti per contenuto (SHA256)._

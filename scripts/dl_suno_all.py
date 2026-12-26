@@ -1,3 +1,6 @@
+# dl_suno_all.py
+# EN: Download all discovered Suno ad pages, skip existing files, update manifest.
+# IT: Scarica tutte le pagine annuncio Suno trovate, salta i file esistenti, aggiorna il manifest.
 import re, urllib.request, pathlib, json, time
 
 # All 117 unique ad IDs from Sprites Suno library snapshot (extracted earlier)

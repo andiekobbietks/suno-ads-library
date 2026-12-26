@@ -1,3 +1,6 @@
+# extract_suno_ids.py
+# EN: Extract unique Suno ad IDs from a saved Sprites page output.
+# IT: Estrae ID univoci degli annunci Suno da un output salvato della pagina Sprites.
 import re, pathlib
 from collections import Counter
 t = pathlib.Path(r"C:\Users\Admin\.local\share\opencode\tool-output\tool_2b3f618130010P3fs0hd56u2Ip").read_text("utf-8","ignore")
